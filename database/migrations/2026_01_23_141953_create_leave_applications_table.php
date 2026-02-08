@@ -12,13 +12,15 @@ return new class extends Migration {
     {
         Schema::create('leave_applications', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->nullOnDelete();
-            $table->timestamp('start_date');
-            $table->timestamp('end_date');
-            $table->text('reason');
-            $table->string('attachment_file');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->date('start_date');
+            $table->date('end_date');
+            $table->text('reason')->nullable();
+            $table->string('attachment_file')->nullable();
+            $table->unsignedSmallInteger('duration');
             $table->string('status');
             $table->timestamps();
+            $table->index(['user_id', 'status', 'start_date']);
         });
     }
 
